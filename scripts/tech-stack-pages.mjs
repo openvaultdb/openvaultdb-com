@@ -4,7 +4,7 @@ const route = (locale) => locale === "en" ? "/about/tech-stack" : "/ru/about/tec
 const copy = {
   en: {
     title: "OpenVaultDB tech stack — website, protocol, and storage",
-    description: "How the OpenVaultDB website is served and how its early user-owned database protocol connects Go, TugQL, DALgo, inGitDB and SpecScore.",
+    description: "How the OpenVaultDB website is served and how its early user-owned database protocol connects Go, TugQL, DALgo, inGitDB and SpecsCore.",
     home: "Home",
     crumb: "Tech stack",
     switchLabel: "Русский",
@@ -15,7 +15,7 @@ const copy = {
     product: "The product",
     productText: "The reference server and libraries are written in Go. The proposed stack puts TugQL queries above DALgo's storage adapters and can use inGitDB as a Git-backed engine. The site marks several backend integrations as planned, so this diagram describes the direction of the protocol rather than a claim that every adapter is available now.",
     tools: "Our tools used here",
-    toolsText: "This repository records features and design decisions in SpecScore files. Its installation pages are generated from versioned instructions, so a person or agent can review the same steps before setting up the ovdb CLI.",
+    toolsText: "This repository records features and design decisions in SpecsCore files. Its installation pages are generated from versioned instructions, so a person or agent can review the same steps before setting up the ovdb CLI.",
     related: "Related projects",
     relatedText: "DataTug explores databases and queries. TugQL defines the query layer, DALgo provides data access, and inGitDB explores Git-backed storage.",
     privacy: "Privacy",
@@ -26,7 +26,7 @@ const copy = {
   },
   ru: {
     title: "Технологии OpenVaultDB — сайт, протокол и хранение",
-    description: "Как устроен сайт OpenVaultDB и как ранний проект пользовательских баз данных связывает Go, TugQL, DALgo, inGitDB и SpecScore.",
+    description: "Как устроен сайт OpenVaultDB и как ранний проект пользовательских баз данных связывает Go, TugQL, DALgo, inGitDB и SpecsCore.",
     home: "Главная",
     crumb: "Технологии",
     switchLabel: "English",
@@ -37,7 +37,7 @@ const copy = {
     product: "Продукт",
     productText: "Эталонный сервер и библиотеки написаны на Go. В предлагаемой архитектуре запросы TugQL работают поверх адаптеров хранения DALgo, а inGitDB может служить движком с данными в Git. Сайт относит часть интеграций к планам, поэтому схема описывает направление протокола, а не готовность всех адаптеров.",
     tools: "Наши инструменты",
-    toolsText: "В этом репозитории функции и архитектурные решения записаны в файлах SpecScore. Страницы установки создаются из версионируемых инструкций: человек или агент может проверить те же шаги до установки CLI ovdb.",
+    toolsText: "В этом репозитории функции и архитектурные решения записаны в файлах SpecsCore. Страницы установки создаются из версионируемых инструкций: человек или агент может проверить те же шаги до установки CLI ovdb.",
     related: "Связанные проекты",
     relatedText: "DataTug помогает исследовать базы данных и запросы. TugQL задаёт язык запросов, DALgo обеспечивает доступ к данным, а inGitDB исследует хранение данных в Git.",
     privacy: "Конфиденциальность",
@@ -112,7 +112,7 @@ export function renderTechStackPage(locale) {
     <section class="tech-body"><div class="wrap" style="max-width:820px">
       <h2>${c.website}</h2><p>${c.websiteText}</p>
       <h2>${c.product}</h2><p>${c.productText} <a href="https://github.com/openvaultdb/openvaultdb-go">openvaultdb-go</a> · <a href="https://tugql.org/">TugQL</a> · <a href="https://dalgo.io/">DALgo</a> · <a href="https://ingitdb.com/">inGitDB</a>.</p>
-      <h2>${c.tools}</h2><p>${c.toolsText} <a href="https://specscore.md/">SpecScore</a> · <a href="/agent-instructions/install">ovdb</a>.</p>
+      <h2>${c.tools}</h2><p>${c.toolsText} <a href="https://specscore.md/">SpecsCore</a> · <a href="/agent-instructions/install">ovdb</a>.</p>
       <h2>${c.related}</h2><p>${c.relatedText} <a href="https://datatug.app/">DataTug</a> · <a href="https://tugql.org/">TugQL</a> · <a href="https://dalgo.io/">DALgo</a> · <a href="https://ingitdb.com/">inGitDB</a>.</p>
     </div></section>
   </main>

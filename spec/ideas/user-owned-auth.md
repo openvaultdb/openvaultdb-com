@@ -66,7 +66,7 @@ to one self-hosted vault and read/write its own namespace.
 | Should-be-true | App owners will host a `/.well-known/openvaultdb.yaml` manifest on a domain they control | Validate with the existing sneat.app / datatug.app apps |
 | Might-be-true | Users accept picking a vault from a directory as the consent step | Usability check on the Connect widget |
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** Authentication Model
 - **Existing Features affected:** none

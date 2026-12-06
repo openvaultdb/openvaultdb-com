@@ -81,7 +81,7 @@ Named principals via OAuth providers and email, granted at all three tiers (vaul
 | Might-be-true | Public-tier use wants an "anyone authenticated" pseudo-principal | Probe with a public-dataset scenario |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** Multi-User Vault Access (principal
   identifiers, the three grant tiers, and login→principal verification).
