@@ -71,7 +71,7 @@ example.com/openvaultdb/calendar  →  https://example.com/openvaultdb/calendar/
 2. **Namespace manifest** — per namespace, at `<namespace>/manifest.yaml`:
    schema, role catalog, suggested grants, successor.
 
-**Format:** standardize on **YAML** for both manifests (matches INGR/SpecScore in
+**Format:** standardize on **YAML** for both manifests (matches INGR/SpecsCore in
 the ecosystem); accept JSON as an alias. (This moves the app identity manifest
 from `openvaultdb.json` to `openvaultdb.yaml`.)
 
@@ -236,6 +236,6 @@ the token; OpenVaultDB is not in the data path.
   listed as deferred in the Authentication Model.
 - Reuses domain-as-identity, the manifest mechanism, and "vault is the authority"
   from the Authentication Model.
-- On approval, this should be captured as SpecScore artifacts (an Idea →
+- On approval, this should be captured as SpecsCore artifacts (an Idea →
   Decision → Feature), and the namespace-identifier change (domain-bounded,
   resolvable, YAML manifests) reconciled with the existing namespace references.

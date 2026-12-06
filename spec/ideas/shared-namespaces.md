@@ -67,7 +67,7 @@ roles, with user consent and revocation.
 | Should-be-true | Owners will publish a per-namespace `manifest.yaml` with roles | Model sneat.app/togethered.app shared calendar |
 | Might-be-true | Users will assign apps to roles and consent per grant | Usability test of the wallet consent screen |
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** Shared Namespaces
 - **Existing Features affected:** Authentication Model (namespace identifiers, manifest format)

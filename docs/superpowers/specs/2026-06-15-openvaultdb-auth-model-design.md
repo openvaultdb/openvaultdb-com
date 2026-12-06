@@ -6,7 +6,7 @@
 identity. Covers the user side and the app-owner side of authentication.
 
 > **Note (refined after review):** the authoritative version of this model now
-> lives as SpecScore artifacts under [`spec/`](../../../spec/) — the
+> lives as SpecsCore artifacts under [`spec/`](../../../spec/) — the
 > [Decision](../../../spec/decisions/0001-auth-architecture.md) and
 > [Feature](../../../spec/features/authentication-model/README.md). The key
 > refinement: the core and self-hosted protocol remains decentralized. For a
