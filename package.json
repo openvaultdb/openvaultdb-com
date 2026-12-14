@@ -7,12 +7,14 @@
     "doc": "docs"
   },
   "scripts": {
-    "build": "node scripts/build-agent-instructions.mjs",
+    "build": "node scripts/build-agent-instructions.mjs && npm run build:sign-in",
     "build:agent-instructions": "node scripts/build-agent-instructions.mjs",
+    "build:sign-in": "node scripts/build-sign-in.mjs",
     "test": "node --test test/*.test.mjs",
     "check": "npm run build && npm test && npm run site:dry-run",
     "site:dry-run": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
     "deploy:cloudflare": "npm run check && wrangler deploy",
+    "pree2e": "npm run build:sign-in",
     "e2e": "playwright test",
     "e2e:analytics": "playwright test -c playwright.analytics.config.ts",
     "e2e:feedback": "playwright test -c playwright.feedback.config.ts"

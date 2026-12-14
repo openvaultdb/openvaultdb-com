@@ -159,3 +159,6 @@ playwright-report/
 
 # Local git worktrees
 .worktrees/
+
+# Generated from the pinned @sneat/auth-ui release by npm run build.
+/public/vendor/sneat-sign-in/

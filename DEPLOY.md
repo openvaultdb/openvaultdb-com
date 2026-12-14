@@ -25,7 +25,8 @@ npm run check
 git diff --exit-code
 ```
 
-`npm run check` regenerates the canonical AI instruction pages, runs all Node
+`npm run check` regenerates the canonical AI instruction pages, stages the
+pinned sign-in Web Component from its verified npm tarball, runs the Node
 unit tests, and executes a Wrangler deployment dry run. The tests cover the
 assets-only configuration, `_headers` security/cache rules, Cloudflare configuration, and
 the cold static installation routes.
@@ -40,8 +41,10 @@ npx wrangler dev --local --port "$PORT"
 
 The multi-service Playwright journey still uses Firebase's local Hosting, Auth,
 and Firestore emulators. The `hosting` block in `firebase.json` and its fixed
-emulator ports are local-test configuration only. Never run `firebase deploy
---only hosting`.
+emulator ports are local-test configuration only. `npm run e2e` builds the
+sign-in module before starting the emulators. If starting the emulators
+manually, run `npm run build:sign-in` first. Never run `firebase deploy --only
+hosting`.
 
 ## Production deployment
 
