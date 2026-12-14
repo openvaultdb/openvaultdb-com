@@ -910,6 +910,33 @@ html.has-consent-banner .site-feedback button { bottom: calc(var(--consent-banne
 :root:lang(ru) .brand { margin-right: 16px; }
 :root:lang(ru) .hero h1 { font-size: clamp(34px, 5vw, 58px); }
 
+/* Give the account name the flexible space in a crowded mobile header. */
+@media (max-width: 680px) {
+  .site-header .auth-slot:has(.user-chip), .site-header .user-chip { min-width: 0; }
+  .site-header .user-avatar, .site-header .btn-signout { flex: none; }
+  .site-header .btn-signout { white-space: nowrap; }
+}
+@media (400px < width <= 470px) {
+  .site-header .wrap:has(.user-chip) { gap: 4px; padding-inline: 8px; }
+  .site-header .user-chip { gap: 4px; }
+  .site-header .btn-signout { padding-inline: 8px; }
+  :root:lang(ru) .site-header .wrap:has(.user-chip) .brand { margin-right: 0; }
+}
+@media (max-width: 400px) {
+  .site-header .wrap { gap: 4px; padding-inline: 6px; }
+  .site-header .brand { gap: 5px; }
+  :root:lang(ru) .site-header .brand { margin-right: 0; }
+  .site-header .brand svg { width: 22px; height: 22px; flex: none; }
+  .site-header .brand b { font-size: 14px; }
+  .site-header .btn-signin { padding-inline: 6px; }
+  .site-header .btn-signout { font-size: 13px; padding-inline: 3px; }
+  .site-header .auth-slot { gap: 4px; }
+  .site-header .user-chip { min-width: 24px; gap: 0; }
+  .site-header .user-avatar { width: 24px; height: 24px; }
+  .site-header .lang-switch { min-width: 32px; padding-inline: 6px; }
+  .site-header .nav-toggle { width: 36px; flex: none; }
+}
+
 .film { padding: 20px 0 56px; }
 .film[hidden] { display: none; }
 .film-frame {
