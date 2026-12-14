@@ -608,6 +608,10 @@ const guards = new Set();
 const user = { uid: "synthetic", displayName: "Synthetic user" };
 async function update(value) {
   for (const guard of guards) await guard(value);
+  if (value && window.testAuth.holdCommit) {
+    const accepted = await new Promise(resolve => { window.testAuth.finishCommit = resolve; });
+    if (!accepted) throw { code: "auth/network-request-failed" };
+  }
   auth.currentUser = value;
   window.testAuth.sessionChanges.push(value?.uid ?? null);
   callbacks.forEach(callback => callback(value));
@@ -628,7 +632,7 @@ export class GithubAuthProvider {
   addScope(scope) { this.scopes.push(scope); }
   static credentialFromResult() { return { accessToken: "fake-token" }; }
 }
-window.testAuth = { githubScopes: [], sessionChanges: [] };
+window.testAuth = { githubScopes: [], sessionChanges: [], vaultReads: 0 };
 export async function signInWithPopup(_, provider) {
   if (provider instanceof GoogleAuthProvider) throw { code: "auth/popup-closed-by-user" };
   window.testAuth.githubScopes.push(provider.scopes);
@@ -654,7 +658,10 @@ async function bootWithAuth(page: Page) {
     let body = FIREBASE_STUB(url);
     if (url.endsWith("/firebase-auth.js")) body = MODAL_AUTH_STUB;
     if (url.endsWith("/firebase-firestore.js")) {
-      body = body.replace("export function getDocs() { return {}; }", "export function getDocs() { return { docs: [] }; }");
+      body = body.replace(
+        "export function getDocs() { return {}; }",
+        "export function getDocs() { window.testAuth.vaultReads++; return { docs: [] }; }",
+      );
     }
     return r.fulfill({ contentType: "text/javascript", body });
   });
@@ -716,3 +723,53 @@ test("vault sign-in and GitHub repository consent request distinct scopes", asyn
   await expect.poll(() => page.evaluate(() => ({ scopes: (window as any).testAuth.githubScopes, scope: sessionStorage.getItem("gh_token_scope") })))
     .toEqual({ scopes: [[], ["repo"]], scope: "repo" });
 });
+
+for (const path of [
+  "/my/vaults/",
+  "/connect/?client_id=client.example&redirect_uri=https%3A%2F%2Fclient.example%2Fcallback&namespaceId=tasks&role=read",
+]) {
+  test(`sign-in dismissal waits for the Firebase session to settle on ${path.split("?")[0]}`, async ({ page }) => {
+    await bootWithAuth(page);
+    await page.goto(`${ORIGIN}${path}`);
+    const opener = page.locator(".btn-signin").first();
+    await expect(opener).toBeVisible();
+    await page.evaluate(() => { (window as any).testAuth.holdCommit = true; });
+    await opener.click();
+    const dialog = page.getByRole("dialog", { name: "Sign in" });
+    const github = dialog.getByRole("button", { name: "Continue with GitHub" });
+    const close = dialog.getByRole("button", { name: "Close" });
+    await github.click();
+    await expect.poll(() => page.evaluate(() => typeof (window as any).testAuth.finishCommit)).toBe("function");
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeVisible();
+    await expect(close).toBeDisabled();
+    await expect(dialog.getByText("Finishing sign-in…", { exact: true })).toBeVisible();
+    await close.dispatchEvent("click");
+    await page.mouse.click(5, 5); // Modal backdrop.
+    await expect(dialog).toBeVisible();
+    expect(await page.evaluate(() => {
+      const { sessionChanges, vaultReads } = (window as any).testAuth;
+      return { sessionChanges, vaultReads };
+    })).toEqual({ sessionChanges: [], vaultReads: 0 });
+
+    if (path === "/my/vaults/") {
+      await page.evaluate(() => { (window as any).testAuth.finishCommit(false); });
+      await expect(dialog.getByText(/check your connection and try again/i)).toBeVisible();
+      await expect(close).toBeEnabled();
+      await close.click();
+      await expect(dialog).toBeHidden();
+      await expect(opener).toBeFocused();
+      expect(await page.evaluate(() => (window as any).testAuth.vaultReads)).toBe(0);
+
+      await page.evaluate(() => { (window as any).testAuth.holdCommit = false; });
+      await opener.click();
+      await github.click();
+      await expect(page.locator(".user-chip")).toBeVisible();
+      await expect.poll(() => page.evaluate(() => (window as any).testAuth.vaultReads)).toBe(1);
+    } else {
+      await page.evaluate(() => { (window as any).testAuth.finishCommit(true); });
+      await expect(page).toHaveURL(`${ORIGIN}/my/vaults`);
+    }
+  });
+}

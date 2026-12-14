@@ -19,6 +19,7 @@ const STRINGS = {
     signIn: "Sign in", signOut: "Sign out", account: "Account",
     loading: "Loading sign-in…", loadError: "Couldn’t load sign-in. Reload this page and try again.",
     finishing: "Waiting for your previous sign-in attempt to finish…",
+    committing: "Finishing sign-in…",
     accountExists: "That email is already registered. Sign in instead.",
   },
   ru: {
@@ -27,6 +28,7 @@ const STRINGS = {
     signIn: "Войти", signOut: "Выйти", account: "Аккаунт",
     loading: "Загрузка формы входа…", loadError: "Не удалось загрузить форму входа. Обновите страницу и попробуйте ещё раз.",
     finishing: "Ожидание завершения предыдущей попытки входа…",
+    committing: "Завершаем вход…",
     accountExists: "Эта почта уже зарегистрирована. Войдите в аккаунт.",
   },
 };
@@ -39,10 +41,12 @@ let currentUser;
 
 let modal;
 let modalOpener;
+let closeButton;
 let notice;
 let activeForm;
 let registration;
 let signingIn = false;
+let committing = false;
 let inertSet = [];
 
 function buildModal() {
@@ -56,9 +60,10 @@ function buildModal() {
       <p class="auth-sub">${L.sub}</p>
       <p class="auth-notice" role="status"></p>
     </div>`;
-  modal.querySelector(".auth-close").addEventListener("click", closeModal);
+  closeButton = modal.querySelector(".auth-close");
+  closeButton.addEventListener("click", dismissModal);
   modal.addEventListener("click", (event) => {
-    if (event.target === modal) closeModal();
+    if (event.target === modal) dismissModal();
   });
   document.body.appendChild(modal);
   notice = modal.querySelector(".auth-notice");
@@ -69,11 +74,11 @@ function buildModal() {
 function modalKeydown(event) {
   if (event.key === "Escape") {
     event.preventDefault();
-    closeModal();
+    dismissModal();
     return;
   }
   if (event.key !== "Tab") return;
-  const first = modal.querySelector(".auth-close");
+  const first = closeButton;
   const controls = activeForm?.shadowRoot?.querySelectorAll("button:enabled, input:enabled");
   const last = controls?.length ? controls[controls.length - 1] : first;
   if (event.shiftKey && document.activeElement === first) {
@@ -94,7 +99,7 @@ async function openModal(target = onUserPage ? null : USER_HOME) {
   inertSet.forEach((el) => { el.inert = true; });
   document.documentElement.setAttribute("data-auth-modal-open", "");
   document.addEventListener("keydown", modalKeydown, true);
-  modal.querySelector(".auth-close").focus({ preventScroll: true });
+  closeButton.focus({ preventScroll: true });
 
   const form = document.createElement("sneat-sign-in");
   form.lang = language;
@@ -125,12 +130,23 @@ async function openModal(target = onUserPage ? null : USER_HOME) {
     notice.hidden = !signingIn;
     if (signingIn) notice.textContent = L.finishing;
     notice.after(form);
-    if (!signingIn && document.activeElement === modal.querySelector(".auth-close")) {
+    if (!signingIn && document.activeElement === closeButton) {
       form.focus({ preventScroll: true });
     }
   } catch {
     if (activeForm === form) notice.textContent = L.loadError;
   }
+}
+
+function dismissModal() {
+  if (!committing) closeModal();
+}
+
+function setCommitting(value) {
+  committing = value;
+  closeButton.setAttribute("aria-disabled", String(value));
+  notice.hidden = !value;
+  if (value) notice.textContent = L.committing;
 }
 
 function closeModal() {
@@ -148,9 +164,12 @@ function closeModal() {
 
 async function completeSignIn(signal, target, authenticate) {
   if (signingIn) throw new Error(L.finishing);
-  // A dismissed dialog must not establish a session or notify other page observers.
   const unguard = beforeAuthStateChanged(auth, (user) => {
-    if (user) signal.throwIfAborted();
+    if (!user) return;
+    signal.throwIfAborted();
+    // Firebase will notify auth observers before authenticate() resolves.
+    // Keep the dialog open once the session can no longer be dismissed safely.
+    setCommitting(true);
   });
   signingIn = true;
   try {
@@ -165,6 +184,7 @@ async function completeSignIn(signal, target, authenticate) {
     if (target) location.assign(target);
   } finally {
     unguard();
+    if (committing) setCommitting(false);
     signingIn = false;
     updateAuthState(auth.currentUser ?? null);
     if (activeForm?.disabled) {

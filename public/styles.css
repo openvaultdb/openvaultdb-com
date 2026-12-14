@@ -584,7 +584,8 @@ section { position: relative; padding: 90px 0; }
   position: absolute; top: 12px; right: 14px;
   background: none; border: none; font-size: 24px; line-height: 1; color: var(--muted); cursor: pointer;
 }
-.auth-close:hover { color: var(--navy); }
+.auth-close:hover:not([aria-disabled="true"]) { color: var(--navy); }
+.auth-close[aria-disabled="true"] { opacity: .6; cursor: default; }
 .auth-title { font-family: var(--font-display); font-weight: 700; font-size: 21px; color: var(--navy); margin: 0; }
 .auth-sub { color: var(--text-soft); font-size: 14.5px; margin: 6px 0 20px; }
 .auth-dialog sneat-sign-in {
