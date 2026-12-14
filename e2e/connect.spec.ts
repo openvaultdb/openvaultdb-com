@@ -52,10 +52,11 @@ test("registered path: sign in, add a host vault, pick it", async ({ page }) => 
   // 1. Sign up against the Auth emulator on the wallet origin.
   await page.goto(WALLET + "/");
   await page.locator(".btn-signin").first().click();
-  await page.locator("[data-toggle-link]").click(); // switch to "Create account"
-  await page.locator('.auth-input[name="email"]').fill(email);
-  await page.locator('.auth-input[name="password"]').fill("test1234");
-  await page.locator(".auth-submit").click();
+  const signIn = page.locator("sneat-sign-in");
+  await signIn.getByRole("button", { name: /Create (an )?account/i }).click();
+  await signIn.getByRole("textbox", { name: /email/i }).fill(email);
+  await signIn.getByLabel("Password", { exact: true }).fill("test1234");
+  await signIn.getByRole("button", { name: "Create account", exact: true }).click();
   await page.waitForURL(/localhost:8787\/my\/vaults/);
   await expect(page.locator(".user-chip")).toBeVisible();
 
