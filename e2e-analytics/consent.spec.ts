@@ -651,12 +651,15 @@ export async function signOut() {
   await update(null);
 }`;
 
-async function bootWithAuth(page: Page) {
+async function bootWithAuth(page: Page, signedIn = false) {
   const seen = await boot(page);
   await page.route("https://www.gstatic.com/firebasejs/**", (r) => {
     const url = r.request().url();
     let body = FIREBASE_STUB(url);
-    if (url.endsWith("/firebase-auth.js")) body = MODAL_AUTH_STUB;
+    if (url.endsWith("/firebase-auth.js")) {
+      body = MODAL_AUTH_STUB;
+      if (signedIn) body += '\nauth.currentUser = { ...user, displayName: "A long synthetic OpenVaultDB account name" };';
+    }
     if (url.endsWith("/firebase-firestore.js")) {
       body = body.replace(
         "export function getDocs() { return {}; }",
@@ -771,5 +774,49 @@ for (const path of [
       await page.evaluate(() => { (window as any).testAuth.finishCommit(true); });
       await expect(page).toHaveURL(`${ORIGIN}/my/vaults`);
     }
+  });
+}
+
+for (const path of ["/", "/ru/"]) {
+  test(`mobile header keeps sign-in, account actions and navigation visible on ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await bootWithAuth(page, true);
+    await page.goto(`${ORIGIN}${path}`);
+    const header = page.locator(".site-header");
+    const navToggle = header.locator(".nav-toggle");
+
+    async function checkHeader(signedIn: boolean) {
+      const accountSelectors = signedIn ? [".user-chip", ".btn-signout"] : [".btn-signin"];
+      await expect(header.locator(accountSelectors[0])).toBeVisible();
+      for (const width of [320, 340, 375, 401, 420, 480]) {
+        await page.setViewportSize({ width, height: 568 });
+        let previousRight = 0;
+        for (const selector of [".brand", ...accountSelectors, ".lang-switch", ".nav-toggle"]) {
+          const control = header.locator(selector);
+          const box = (await control.boundingBox())!;
+          expect(box.x, `${selector} overlaps the preceding control at ${width}px`).toBeGreaterThanOrEqual(previousRight);
+          expect(box.x + box.width, `${selector} clips at ${width}px`).toBeLessThanOrEqual(width);
+          expect(await atCentre(control), `${selector} is an available target at ${width}px`).toBe(true);
+          previousRight = box.x + box.width;
+        }
+        if (signedIn) {
+          const avatar = (await header.locator(".user-avatar").boundingBox())!;
+          const chip = (await header.locator(".user-chip").boundingBox())!;
+          expect(avatar.x + avatar.width, `account avatar clips at ${width}px`).toBeLessThanOrEqual(chip.x + chip.width);
+        }
+      }
+    }
+
+    await checkHeader(true);
+    await page.setViewportSize({ width: 320, height: 568 });
+    await header.locator(".btn-signout").click();
+    await checkHeader(false);
+    await page.setViewportSize({ width: 320, height: 568 });
+
+    await navToggle.click();
+    await expect(header.locator(".nav")).toBeVisible();
+    await navToggle.click();
+    await header.locator(".btn-signin").click();
+    await expect(page.getByRole("dialog").locator("sneat-sign-in button[type=submit]")).toBeVisible();
   });
 }
