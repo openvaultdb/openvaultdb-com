@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 # Feature: Local Vault Server Demo
@@ -106,4 +106,4 @@ endpoints); the contract is the single source of truth for the wire format.
 - Whether the demo app is served standalone or behind a dev proxy for the redirect_uri.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

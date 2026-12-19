@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 # Feature: Authentication Model
@@ -223,4 +223,4 @@ rejected.
 - Token format and lifetime (JWT vs. opaque; refresh model) — per-vault or a minimum conformance profile?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*
