@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Approved
 ---
 # Plan: Multi User Vault Access
@@ -112,4 +112,4 @@ app's ACL; deny unauthenticated or unmatched principals.
 - Alignment of the Shared Namespaces `schema` block with inGitDB collection schemas (cross-feature).
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

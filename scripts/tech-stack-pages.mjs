@@ -112,7 +112,7 @@ export function renderTechStackPage(locale) {
     <section class="tech-body"><div class="wrap" style="max-width:820px">
       <h2>${c.website}</h2><p>${c.websiteText}</p>
       <h2>${c.product}</h2><p>${c.productText} <a href="https://github.com/openvaultdb/openvaultdb-go">openvaultdb-go</a> · <a href="https://tugql.org/">TugQL</a> · <a href="https://dalgo.io/">DALgo</a> · <a href="https://ingitdb.com/">inGitDB</a>.</p>
-      <h2>${c.tools}</h2><p>${c.toolsText} <a href="https://specscore.md/">SpecsCore</a> · <a href="/agent-instructions/install">ovdb</a>.</p>
+      <h2>${c.tools}</h2><p>${c.toolsText} <a href="https://specscore.org/">SpecsCore</a> · <a href="/agent-instructions/install">ovdb</a>.</p>
       <h2>${c.related}</h2><p>${c.relatedText} <a href="https://datatug.app/">DataTug</a> · <a href="https://tugql.org/">TugQL</a> · <a href="https://dalgo.io/">DALgo</a> · <a href="https://ingitdb.com/">inGitDB</a>.</p>
     </div></section>
   </main>

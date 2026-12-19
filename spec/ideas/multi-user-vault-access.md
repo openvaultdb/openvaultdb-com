@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -99,3 +99,6 @@ Named principals via OAuth providers and email, granted at all three tiers (vaul
 - How user-grants compose with app-ACLs — confirm the intersection semantics, and what a namespace co-admin may do vs. the schema owner.
 - Revocation propagation and grant expiry; offboarding when a wildcard authority's membership changes.
 - Abuse resistance for the public tier (rate limits, "anyone authenticated").
+
+---
+*This document follows the https://specscore.org/idea-specification*

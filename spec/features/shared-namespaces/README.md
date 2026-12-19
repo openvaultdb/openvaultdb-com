@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 # Feature: Shared Namespaces
@@ -159,4 +159,4 @@ consent. An owner MAY only suggest grants for its own namespace.
 - Manifest cache lifetime, migration detection, and revocation propagation vs. token lifetime?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

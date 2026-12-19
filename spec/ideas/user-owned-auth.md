@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specifying
 ---
 # Idea: User Owned Auth
@@ -79,4 +79,4 @@ to one self-hosted vault and read/write its own namespace.
 - Manifest caching / delegated-origin revocation speed?
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

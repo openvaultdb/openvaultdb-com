@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 # Feature: Multi-User Vault Access
@@ -168,4 +168,4 @@ MUST receive no access.
 - Alignment of the namespace `schema` block in Shared Namespaces with inGitDB collection schemas (`.ingitdb-collection.yaml`).
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*
